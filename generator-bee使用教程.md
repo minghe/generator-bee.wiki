@@ -1,17 +1,14 @@
 ![http://gtms04.alicdn.com/tps/i4/T1i9hTFpBnXXcDeDnx-300-80.png](http://gtms04.alicdn.com/tps/i4/T1i9hTFpBnXXcDeDnx-300-80.png)
 
-**generator-bee**是kissy简单工程构建器，跟generator-xcake和generator-clam有所不同，强调简单和快速，没有复杂的目录分级和复杂的命令功能，不是以页面作为划分维度，适用于小工程构建，适用于kissy mini工程。
+## generator-bee
 
-generator-bee 遵循最新的kissy规范，会生成demo页面和测试用例范例。
+**generator-bee**是kissy简单工程构建器，跟generator-xcake和generator-clam有所不同，强调简单和快速，没有复杂的目录分级和复杂的命令功能，不是以页面作为划分维度，适用于小工程构建。
 
-generator-bee 已经支持kissy5.0.0
+generator-bee 遵循最新的kissy规范，由kissy小组维护，会生成demo页面和测试用例范例。
 
-* 作者：明河（剑平）
-* [工具库地址](https://github.com/minghe/generator-bee)
-* [demo工程传送门 kissy1.4.7](https://github.com/minghe/bee-demo)
-* [demo工程传送门 kissy5.0.0](https://github.com/minghe/bee-kissy5-demo)
-* [反馈bug](https://github.com/minghe/generator-bee/issues)
-
+* [demo工程传送门](https://github.com/minghe/bee-demo)
+* [在线demo](http://apebook.org/bee-demo/demo/dev_index.html)
+* 阿里同学请使用[def-bee](http://def.taobao.net/doc/#@ali/def-bee)
 
 ## 安装
 
@@ -28,6 +25,34 @@ generator-bee 已经支持kissy5.0.0
 新建个工程目录，进入执行命令：
 
     yo bee
+
+## 调试
+
+模块文件使用CMD规范，是无法使用源码直接调试的，所以bee 内置了个本地静态服务，运行：
+
+    gulp
+
+会编译文件到build目录，同时会起一个本地server，访问：[http://localhost:5555/bee-demo/index.js](http://localhost:5555/bee-demo/index.js)，就是访问bee-demo/src/index.js文件。
+
+包配置路径指向本地服务：
+
+    //url带有ks-debug
+    if(KISSY.config('debug')){
+        base = 'http://localhost:5555';
+    }
+    KISSY.config({
+        packages: [
+            {
+                name: 'bee-demo',
+                base: base,
+                ignorePackageNameInUri: true,
+                debug: true,
+                combine:false
+            }
+        ]}
+    );
+    
+写法请参考demo/dev_index.html。
 
 
 ## 构建
@@ -70,7 +95,7 @@ generator-bee 已经支持kissy5.0.0
     var article = require('./mods/article');
     article.init();
 
-使用**require()**来引用模块。运行**grunt dev**时，会自动合并和编译文件到build目录。
+使用**require()**来引用模块。
 
 ## 工程内使用kg组件
 
